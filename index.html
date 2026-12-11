@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<!-- © 2026 MAZA. All rights reserved. 무단 복제·배포·공유·재판매 금지 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAZA 자소서 첨삭 도우미</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--navy:#1F3864;--blue:#2E75B6;--sky:#EEF3FA;--line:#D9E1EC;--ink:#222;--mute:#6B7280;--ok:#1E8E5A;--warn:#B45309;--bg:#F6F8FB}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",-apple-system,"Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+header{background:var(--navy);color:#fff;padding:22px 20px 18px}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;letter-spacing:-.3px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.wrap{max-width:980px;margin:0 auto}
+main{padding:18px 16px 60px}
+button{font-family:inherit;cursor:pointer}
+.linkbtn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px}
+/* stepper */
+.stepper{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.stepper ol{list-style:none;margin:0 auto;padding:10px 12px;display:flex;gap:6px;max-width:980px;overflow-x:auto}
+.stepper li{flex:1;min-width:120px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--mute);cursor:pointer;border:1px solid transparent}
+.stepper li .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E5E7EB;color:#555;font-weight:700;font-size:12px;flex:none}
+.stepper li.now{background:var(--sky);border-color:#C9D8EE;color:var(--navy);font-weight:700}
+.stepper li.now .n{background:var(--blue);color:#fff}
+.stepper li.done .n{background:var(--ok);color:#fff}
+.stepper li.done{color:var(--ok)}
+/* nav guide */
+.guide{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;display:flex;gap:12px;align-items:flex-start}
+.guide .ic{font-size:20px;line-height:1}
+.guide b{color:var(--navy)}
+.guide .sub{color:var(--mute);font-size:13px;margin-top:2px}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--navy);color:#fff;border-radius:6px;font-size:12px;padding:2px 7px}
+.card .desc{color:var(--mute);font-size:13px;margin:0 0 14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.type{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:left}
+.type .code{font-size:11px;color:var(--blue);font-weight:700}
+.type .nm{font-weight:700;font-size:14px;margin:1px 0}
+.type .ex{font-size:12px;color:var(--mute)}
+.type.on{border-color:var(--blue);background:var(--sky);box-shadow:inset 0 0 0 1px var(--blue)}
+.type.sug:not(.on){border-style:dashed;border-color:var(--blue)}
+.hint{font-size:13px;color:var(--blue);margin:8px 0 0;min-height:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr 150px;gap:10px}
+label{display:block;font-size:13px;font-weight:700;color:#374151;margin:10px 0 4px}
+label .opt{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;font-family:inherit;font-size:15px;border:1px solid #CBD5E1;border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:90px;line-height:1.55}
+input:focus,textarea:focus,select:focus{outline:2px solid #BFD6F2;border-color:var(--blue)}
+.cnt{font-size:12px;color:var(--mute);text-align:right;margin-top:3px}
+.req{color:#C2410C}
+.tpl{font-size:12px;margin-top:6px}
+.tpl button{border:none;background:none;color:var(--blue);padding:0;font-size:12px;text-decoration:underline}
+/* copy area */
+.bigcopy{width:100%;border:none;border-radius:12px;padding:16px;font-size:17px;font-weight:700;background:var(--blue);color:#fff;display:flex;justify-content:center;align-items:center;gap:8px}
+.bigcopy:disabled{background:#9CB3CF;cursor:not-allowed}
+.bigcopy.c{background:var(--navy)}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);margin:8px 2px 0}
+.miss{color:var(--warn);font-size:13px;margin-top:8px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--blue);font-size:13px}
+pre{white-space:pre-wrap;word-break:break-word;background:#F5F5F5;border:1px solid #E5E7EB;border-radius:8px;padding:12px;font-size:12.5px;max-height:320px;overflow:auto;font-family:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:13px}
+.chip:hover,.type:hover,.seg button:hover{border-color:var(--blue)}
+.say{background:var(--sky);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px}
+.say button{flex:none}
+.tips{margin:0;padding-left:18px;font-size:14px}
+.tips li{margin:4px 0}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.counter div{background:var(--sky);border-radius:8px;padding:8px;text-align:center;font-size:12px;color:var(--mute)}
+.counter b{display:block;font-size:20px;color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.modal h3{margin:0 0 6px;color:var(--navy)}
+.flow{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.flow li{counter-increment:s;position:relative;padding:0 0 14px 40px;border-left:2px solid var(--line);margin-left:13px}
+.flow li:last-child{border-left-color:transparent}
+.flow li::before{content:counter(s);position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.flow b{display:block;color:var(--navy)}
+.flow span{font-size:13px;color:#4B5563}
+.close{float:right;border:none;background:none;font-size:22px;color:var(--mute)}
+.gate{max-width:440px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;text-align:center}
+.gate h2{margin:0 0 6px;color:var(--navy);font-size:20px}
+.gate p{color:#4B5563;font-size:14px;margin:0 0 16px}
+.gate input{text-align:center;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.gate .err{color:#B91C1C;font-size:13px;min-height:20px;margin:10px 0 0}
+.gate small{display:block;color:var(--mute);font-size:12px;margin-top:14px;line-height:1.5}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading{text-align:center;color:var(--mute);margin:60px 0}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 16px 30px}
+.hidden{display:none!important}
+@media (max-width:720px){.types{grid-template-columns:1fr 1fr}.type .ex{display:none}.stepper li{flex:0 0 auto}.stepper li.now{flex:1 1 auto;white-space:nowrap}.grid{grid-template-columns:1fr}.stepper li{min-width:auto}.stepper li .t{display:none}.stepper li.now .t{display:inline}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>MAZA 자소서 첨삭 프롬프트 도우미</h1><p>문항 정보를 넣고 버튼 한 번으로 복사해, AI 새 대화에 붙여넣으세요.</p></div>
+  <div class="row" style="align-items:center"><span class="badge" id="verBadge">프롬프트</span><button class="linkbtn" id="openHelp">처음이신가요? 사용 안내</button></div>
+</div></header>
+
+<div class="loading" id="loading">불러오는 중…</div>
+<section class="gate hidden" id="gate">
+  <div id="stepLogin">
+    <h2>🔐 구글 계정으로 시작하기</h2>
+    <p>처음 한 번만 로그인과 이용 코드 입력이 필요합니다.<br>이후에는 어느 기기에서든 구글 로그인만 하면 열립니다.</p>
+    <div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div>
+  </div>
+  <div id="stepCode" class="hidden">
+    <h2>🔑 이용 코드 입력 (처음 한 번)</h2>
+    <p><b id="who"></b> 계정에 이용 코드를 연결합니다.<br>후원 후 받으신 코드를 입력하세요.</p>
+    <input id="codeIn" placeholder="MAZA-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+    <button class="bigcopy" id="codeBtn" style="margin-top:12px">연결하기</button>
+    <div style="margin-top:10px"><button class="chip" id="otherAcct">다른 구글 계정으로 로그인</button></div>
+  </div>
+  <div class="err" id="codeErr"></div>
+  <small>구글 계정이 필요합니다. 로그인 정보는 이용 확인에만 쓰입니다.<br>문제가 있으면 <span id="contactTxt"></span>로 문의해 주세요.</small>
+</section>
+<div id="app" class="hidden">
+<nav class="stepper"><ol id="stepper">
+  <li data-go="s1"><span class="n">1</span><span class="t">무엇을 할까요</span></li>
+  <li data-go="s2"><span class="n">2</span><span class="t">정보 입력</span></li>
+  <li data-go="s3"><span class="n">3</span><span class="t">복사 → AI에 붙여넣기</span></li>
+  <li data-go="s4"><span class="n">4</span><span class="t">질문 답하기·검수</span></li>
+</ol></nav>
+
+<main class="wrap">
+  <div class="guide" id="guide"><div class="ic">🧭</div><div><b id="gTitle"></b><div class="sub" id="gSub"></div></div></div>
+
+  <!-- STEP 1 -->
+  <section class="card" id="s1">
+    <h2><span class="n">STEP 1</span>무엇을 할까요?</h2>
+    <p class="desc">작업과 문항 유형을 고르면 알맞은 프롬프트(A + B)가 자동으로 조합됩니다.</p>
+    <div class="seg" id="modes">
+      <button data-mode="edit" class="on">✏️ 첨삭 (쓴 글이 있어요)</button>
+      <button data-mode="draft">📝 초안 작성 (경험 메모만 있어요)</button>
+      <button data-mode="ask">💬 질문하기</button>
+    </div>
+    <label>문항 유형 <span class="opt">— 문항을 붙여넣으면 STEP 2에서 추천해 드려요</span></label>
+    <div class="types" id="types"></div>
+    <p class="hint" id="sugHint"></p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card" id="s2">
+    <h2><span class="n">STEP 2</span>정보 입력</h2>
+    <p class="desc">입력한 내용은 이 브라우저 밖으로 전송되지 않습니다. <span class="req">*</span> 표시는 필수입니다.</p>
+    <div class="grid">
+      <div><label>회사·기관명 <span class="req">*</span></label><input id="company" placeholder="예) OO식품"></div>
+      <div><label>직무명 <span class="req">*</span></label><input id="job" placeholder="예) 품질관리"></div>
+      <div><label>구분</label><select id="career"><option>신입</option><option>경력</option></select></div>
+    </div>
+    <div id="qWrap">
+      <label>문항 <span class="req">*</span> <span class="opt">— 문항 원문을 그대로 붙여넣으세요</span></label>
+      <textarea id="question" style="min-height:60px" placeholder="예) OO식품에 지원한 동기를 기술해 주십시오."></textarea>
+    </div>
+    <div class="grid" style="grid-template-columns:200px 1fr">
+      <div><label>글자 수 제한 <span class="opt">(공백 포함)</span></label><input id="limit" type="number" min="0" placeholder="예) 600"></div>
+      <div><label>기업·직무 정보 <span class="opt">(선택 — 공고·홈페이지에서 확인한 내용)</span></label><input id="info" placeholder="예) 즉석밥·가정간편식 주력, 최근 무균 공정 투자"></div>
+    </div>
+    <div id="srcWrap">
+      <label id="srcLabel">원본 자기소개서 <span class="req">*</span></label>
+      <textarea id="source" style="min-height:200px"></textarea>
+      <div class="cnt" id="srcCnt">0자</div>
+      <div class="tpl hidden" id="memoTpl"><button type="button" id="insMemo">경험 메모 틀 넣기</button> — 빈칸을 채우면 AI가 되묻는 질문이 줄어듭니다.</div>
+    </div>
+    <div id="askWrap" class="hidden">
+      <label>질문 <span class="req">*</span></label>
+      <textarea id="ask" placeholder="예) '이 경험을 통해 한층 성장할 수 있었습니다' 괜찮아? / 이 경험은 협업 문항과 도전 문항 중 어디에 쓰는 게 나아?"></textarea>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card" id="s3">
+    <h2><span class="n">STEP 3</span>복사해서 AI 새 대화에 붙여넣기</h2>
+    <p class="desc">ChatGPT · Gemini · Claude 어디든 <b>새 대화</b>를 열고 붙여넣어 보내세요. 문항 하나에 대화 하나가 원칙입니다.</p>
+    <button class="bigcopy" id="copyMain">📋 <span id="copyMainTxt">첨삭 요청 복사하기</span></button>
+    <div class="meta"><span id="combo">A + B-03</span><span id="totLen"></span></div>
+    <div class="miss" id="missing"></div>
+    <details><summary>복사될 내용 미리 보기</summary><pre id="preview"></pre></details>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card" id="s4">
+    <h2><span class="n">STEP 4</span>AI 질문에 답하고, 검수까지</h2>
+    <p class="desc">AI가 상황·역할·수치 등을 1~3개 물어봅니다. 아는 만큼 답하세요. 답할 수 있는 내용이 많을수록 결과가 좋아집니다.</p>
+    <div class="say"><span>모르는 내용이면 이렇게 답하세요: <b>"지금은 추가 정보가 없습니다. 빈칸으로 두고 진행해 주세요."</b></span><button class="chip" id="copySay">복사</button></div>
+    <label style="margin-top:16px">첨삭본을 받았다면 — 같은 대화창에 검수 프롬프트(C)를 붙여넣으세요</label>
+    <button class="bigcopy c" id="copyC">🔍 C 검수 프롬프트 복사하기</button>
+    <label style="margin-top:18px">제출 전 글자 수 직접 확인 <span class="opt">— AI가 알려준 글자 수는 틀릴 수 있어요</span></label>
+    <textarea id="cntBox" style="min-height:110px" placeholder="최종 자기소개서를 붙여넣으세요"></textarea>
+    <div class="counter"><div><b id="c1">0</b>공백 포함</div><div><b id="c2">0</b>공백 제외</div><div><b id="c3">-</b>제한 대비</div></div>
+  </section>
+
+  <section class="card">
+    <h2>모듈 개별 복사</h2>
+    <p class="desc">Claude 프로젝트 등에 파일로 올려 두거나, 직접 조합하고 싶을 때 쓰세요.</p>
+    <div class="row" id="modBtns"></div>
+  </section>
+</main>
+</div>
+<footer>MAZA 자소서 첨삭 도우미 · <span id="verFoot"></span><br>모든 결과물은 제출 전 사실·수치·글자 수를 직접 확인하세요.<br><span style="font-size:11px">🔒 이 도우미에 입력한 자기소개서 내용은 외부로 전송되거나 공유되지 않으며, 지금 사용하는 기기의 브라우저에만 저장됩니다. 서버에는 이용 확인에 필요한 정보(구글 계정, 이용 코드)만 전송됩니다.</span><br><span style="font-size:11px">© 2026 MAZA. All rights reserved. 이 도우미와 수록된 프롬프트는 구매자 본인의 자기소개서 작성·첨삭 용도로만 이용할 수 있으며, 무단 복제·배포·공유·재판매를 금지합니다.</span><br><button class="chip hidden" id="logout" style="margin-top:8px;font-size:12px;padding:4px 10px">로그아웃 <span id="whoFoot"></span></button></footer>
+
+<div class="modal" id="help"><div class="box">
+  <button class="close" id="closeHelp" aria-label="닫기">×</button>
+  <h3>🧭 사용 안내</h3>
+  <p style="margin:0;color:#4B5563;font-size:14px">처음 한 번만 읽어 두면 됩니다. 문항 하나에 약 10분이면 충분합니다.</p>
+  <ol class="flow">
+    <li><b>작업과 문항 유형 고르기</b><span>첨삭·초안·질문 중 하나를 고르고, 문항 유형을 선택합니다. 문항을 붙여넣으면 유형을 추천해 드립니다.</span></li>
+    <li><b>정보 입력</b><span>회사명, 직무, 문항, 글자 수, 원본(또는 경험 메모)을 넣습니다. 기업 정보는 공고·홈페이지에서 확인한 내용만 넣으세요.</span></li>
+    <li><b>복사 → AI 새 대화에 붙여넣기</b><span>큰 파란 버튼을 누르면 A(핵심) + B(문항 유형) + 입력 내용이 한 번에 복사됩니다. 문항마다 새 대화를 여세요.</span></li>
+    <li><b>AI 질문에 답하기</b><span>AI가 부족한 정보를 묻습니다. 모르면 "빈칸으로 두고 진행해 주세요"라고 답하면 됩니다.</span></li>
+    <li><b>C 검수 붙여넣기</b><span>첨삭본을 받은 같은 대화창에 C 검수 프롬프트를 붙여넣어 위반 표와 수정본을 받습니다.</span></li>
+    <li><b>직접 확인</b><span>내가 말하지 않은 숫자·사실이 없는지, 빈칸이 남지 않았는지, 글자 수는 STEP 4 계산기로 확인합니다.</span></li>
+  </ol>
+  <ul class="tips">
+    <li>한 대화에서 여러 문항을 이어서 하면 AI가 규칙을 잊습니다. <b>문항마다 새 대화</b>를 여세요.</li>
+    <li>결과가 딱딱하면: "원본 말투를 더 살려서 다시 써 줘. 사실과 구조는 그대로."</li>
+    <li>자세한 설명은 전자책 2부(3~7장)를 참고하세요.</li>
+  </ul>
+</div></div>
+<div class="modal" id="manual"><div class="box">
+  <button class="close" id="closeManual" aria-label="닫기">×</button>
+  <h3>직접 복사해 주세요</h3>
+  <p style="margin:0 0 10px;color:#4B5563;font-size:14px">이 브라우저에서는 자동 복사가 막혀 있습니다. 아래 칸을 길게 누르거나 Ctrl+A → Ctrl+C로 복사하세요.</p>
+  <textarea id="manualTxt" style="min-height:260px;font-size:12px" readonly></textarea>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── 설정: 설치 안내서대로 두 값을 채우세요 ── */
+const API_URL   = 'https://script.google.com/macros/s/AKfycbyWCNl3XO1KVrIUWqqpwVQww4SdZQbrPFEjKDUA9XGCu2Qtc0glUj2-EpvDsiMio1u5/exec';   // Apps Script 서버 주소 (…/exec)
+const CLIENT_ID = '834132335773-vq3qa4uh0t59dvpne5nt5dus4ieim2jh.apps.googleusercontent.com';  // 구글 OAuth 클라이언트 ID (…apps.googleusercontent.com)
+const CONTACT   = '와디즈 메이커 문의하기';
+/* ─────────────────────────────────────── */
+let P = {};
+const AUTH_KEY = 'maza_auth_v2';
+const TYPES = [
+ {k:'B-01',nm:'성장과정',ex:'성장과정, 가치관'},
+ {k:'B-02',nm:'성격의 장단점',ex:'장단점, 강점·약점'},
+ {k:'B-03',nm:'지원동기',ex:'지원 이유, 직무 선택 이유'},
+ {k:'B-04',nm:'직무역량·경험',ex:'직무 역량, 관련 경험'},
+ {k:'B-05',nm:'입사 후 포부',ex:'입사 후 목표, 계획'},
+ {k:'B-06',nm:'협업·갈등',ex:'팀워크, 갈등 해결, 소통'},
+ {k:'B-07',nm:'도전·실패',ex:'도전, 실패 극복, 목표 달성'},
+ {k:'B-08',nm:'이슈·트렌드',ex:'업계 동향, 사회 이슈 견해'},
+ {k:'B-09',nm:'자유형식·기타',ex:'원칙·윤리, 고객 응대 등'}
+];
+const RULES = [
+ ['B-03',/지원\s*동기|지원한\s*(이유|동기)|지원\s*이유|선택한\s*이유|지원하게\s*된/],
+ ['B-05',/입사\s*후|포부|향후\s*(목표|계획)|비전|커리어\s*계획/],
+ ['B-02',/장단점|장점|단점|강점|약점|성격/],
+ ['B-08',/이슈|트렌드|동향|시사|사회\s*문제|변화에\s*대한/],
+ ['B-06',/협업|팀워크|갈등|소통|조직\s*생활|공동의\s*목표|함께/],
+ ['B-07',/도전|실패|극복|어려움|역경|성취|목표를\s*달성/],
+ ['B-01',/성장\s*과정|가치관|성장\s*배경|삶의\s*원칙/],
+ ['B-09',/원칙|정직|윤리|규정|고객|창의|사회\s*공헌|봉사|인재상|핵심\s*가치|자유/],
+ ['B-04',/역량|직무\s*관련|경험|전문성|노력|준비/]
+];
+const MEMO = "[경험 메모]\n- 언제·어디서: \n- 내 역할: \n- 문제나 어려웠던 점: \n- 내가 한 일 (순서대로): \n- 결과 (숫자가 있으면 숫자로): \n- 그 뒤에도 이어진 습관이나 변화: ";
+const SAY = "지금은 추가 정보가 없습니다. 빈칸으로 두고 진행해 주세요.";
+const $ = id => document.getElementById(id);
+const st = {mode:'edit', type:'', copied:false, copiedC:false, userPicked:false};
+
+// render type cards
+$('types').innerHTML = TYPES.map(t=>`<button class="type" data-k="${t.k}"><div class="code">${t.k}</div><div class="nm">${t.nm}</div><div class="ex">${t.ex}</div></button>`).join('');
+// module buttons
+$('modBtns').innerHTML = ['A',...TYPES.map(t=>t.k),'C'].map(k=>{
+  const nm = k==='A'?'A 핵심':k==='C'?'C 검수':k+' '+TYPES.find(t=>t.k===k).nm;
+  return `<button class="chip" data-mod="${k}">${nm}</button>`}).join('');
+
+function suggest(q){ for(const [k,re] of RULES) if(re.test(q)) return k; return ''; }
+function val(id){ return $(id).value.trim(); }
+
+function build(){
+  const t = st.type, m = st.mode;
+  const parts = [P.A];
+  if(t) parts.push(P[t]);
+  const L = [];
+  L.push(`[지원 정보] ${val('company')||'(회사명)'} / ${val('job')||'(직무명)'} / ${$('career').value}`);
+  if(m!=='ask' || val('question')) L.push(`[문항] ${val('question')||'(문항)'}`);
+  if(val('limit')) L.push(`[글자 수] 공백 포함 ${val('limit')}자 이내`);
+  if(val('info')) L.push(`[기업·직무 정보] ${val('info')}`);
+  if(m==='edit') L.push(`[원본]\n${val('source')||'(원본)'}`);
+  if(m==='draft') L.push(`[경험 메모]\n${val('source')||'(경험 메모)'}`);
+  if(m==='ask') L.push(`[질문]\n${val('ask')||'(질문)'}`);
+  L.push(m==='edit'?'위 기준으로 첨삭해 주세요.':m==='draft'?'위 기준으로 초안을 작성해 주세요. 부족한 정보는 먼저 질문해 주세요.':'위 기준을 근거로 질문에 답해 주세요.');
+  parts.push('---\n'+L.join('\n'));
+  return parts.join('\n\n');
+}
+function missing(){
+  const miss=[];
+  if(!st.type && st.mode!=='ask') miss.push('문항 유형');
+  if(!val('company')) miss.push('회사·기관명');
+  if(!val('job')) miss.push('직무명');
+  if(st.mode!=='ask' && !val('question')) miss.push('문항');
+  if(st.mode==='edit' && !val('source')) miss.push('원본');
+  if(st.mode==='draft' && !val('source')) miss.push('경험 메모');
+  if(st.mode==='ask' && !val('ask')) miss.push('질문');
+  return miss;
+}
+function step(){
+  const miss = missing();
+  if(!st.type && st.mode!=='ask') return 1;
+  if(miss.length) return 2;
+  if(!st.copied) return 3;
+  return 4;
+}
+const GUIDE = {
+  1:['STEP 1 · 작업과 문항 유형을 고르세요','문항 유형이 헷갈리면 STEP 2에 문항부터 붙여넣으세요. 맞는 유형을 추천해 드립니다.'],
+  2:['STEP 2 · 정보를 채워 주세요','',],
+  3:['STEP 3 · 준비 완료! 복사해서 AI 새 대화에 붙여넣으세요','ChatGPT · Gemini · Claude 모두 쓸 수 있습니다. 문항마다 새 대화를 여세요.'],
+  4:['STEP 4 · AI의 질문에 답하고, 첨삭본을 받으면 C 검수를 붙여넣으세요','마지막으로 내가 말하지 않은 숫자·사실이 없는지, 글자 수가 맞는지 직접 확인하세요.']
+};
+function refresh(){
+  // labels per mode
+  const m=st.mode;
+  $('srcWrap').classList.toggle('hidden', m==='ask');
+  $('askWrap').classList.toggle('hidden', m!=='ask');
+  $('memoTpl').classList.toggle('hidden', m!=='draft');
+  $('srcLabel').innerHTML = (m==='draft'?'경험 메모':'원본 자기소개서')+' <span class="req">*</span>';
+  $('source').placeholder = m==='draft'?'문장이 아니어도 됩니다. 아래 "경험 메모 틀 넣기"를 눌러 채워 보세요.':'쓴 글을 그대로 붙여넣으세요. 초안이 두 개면 둘 다 넣어도 됩니다.';
+  $('qWrap').querySelector('label').innerHTML = (m==='ask'?'문항 <span class="opt">(선택 — 특정 문항에 대한 질문이면)</span>':'문항 <span class="req">*</span> <span class="opt">— 문항 원문을 그대로 붙여넣으세요</span>');
+  $('copyMainTxt').textContent = m==='edit'?'첨삭 요청 복사하기':m==='draft'?'초안 작성 요청 복사하기':'질문 복사하기';
+  // types
+  const sug = suggest(val('question'));
+  document.querySelectorAll('.type').forEach(b=>{b.classList.toggle('on',b.dataset.k===st.type);b.classList.toggle('sug',b.dataset.k===sug)});
+  if(sug && sug!==st.type){ const t=TYPES.find(x=>x.k===sug); $('sugHint').innerHTML=`💡 입력한 문항은 <b>${t.k} ${t.nm}</b>에 가까워 보입니다. <button class="chip" id="useSug" style="padding:3px 10px">이걸로 선택</button>`; $('useSug').onclick=()=>{st.type=sug;st.userPicked=true;st.copied=false;refresh();}; }
+  else $('sugHint').textContent = st.mode==='ask' && !st.type ? '질문하기는 문항 유형 없이도 됩니다. 특정 문항 유형에 대한 질문이면 골라 주세요.' : '';
+  // counts
+  $('srcCnt').textContent = `${$('source').value.length.toLocaleString()}자 (공백 포함)`;
+  const txt = build();
+  $('preview').textContent = txt;
+  $('combo').textContent = 'A' + (st.type?' + '+st.type:'') + ' + 입력 내용';
+  $('totLen').textContent = `복사될 분량 약 ${txt.length.toLocaleString()}자`;
+  const miss = missing();
+  $('missing').textContent = miss.length ? '⚠️ 아직 비어 있는 항목: '+miss.join(', ') : '';
+  $('copyMain').disabled = miss.length>0;
+  // stepper + guide
+  const s = step();
+  document.querySelectorAll('#stepper li').forEach((li,i)=>{const n=i+1;li.classList.toggle('now',n===s);li.classList.toggle('done',n<s||(n===4&&st.copiedC));li.querySelector('.n').textContent=(n<s||(n===4&&st.copiedC))?'✓':n;});
+  let [gt,gs]=GUIDE[s];
+  if(s===2) gs = '남은 항목: '+miss.join(', ')+(st.mode==='draft'?' — 경험 메모 틀을 쓰면 편합니다.':'');
+  if(s===4 && st.copiedC) {gt='거의 끝났습니다 👍'; gs='위반 표와 수정본을 받았다면, 빈칸을 채우고 STEP 4 계산기로 글자 수를 확인한 뒤 제출하세요.';}
+  $('gTitle').textContent=gt; $('gSub').textContent=gs;
+  counter();
+  save();
+}
+function counter(){
+  const v=$('cntBox').value; $('c1').textContent=v.length.toLocaleString(); $('c2').textContent=v.replace(/\s/g,'').length.toLocaleString();
+  const lim=parseInt(val('limit')); $('c3').textContent = (lim && v.length)? Math.round(v.length/lim*100)+'%' : '-';
+  $('c3').style.color = (lim && v.length) ? (v.length>lim?'#B91C1C':v.length/lim>=0.95?'#1E8E5A':'#B45309') : '';
+}
+async function copy(text,msg){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(_){} ta.remove();
+    if(!ok){ $('manualTxt').value=text; $('manual').classList.add('show'); setTimeout(()=>{$('manualTxt').focus();$('manualTxt').select();},50); return; } }
+  const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200);
+}
+// storage (this browser only)
+const KEY='maza_helper_v12', FIELDS=['company','job','career','question','limit','info','source','ask'];
+function save(){ try{ const o={mode:st.mode,type:st.type}; FIELDS.forEach(f=>o[f]=$(f).value); localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+function load(){ try{ const o=JSON.parse(localStorage.getItem(KEY)||'null'); if(!o) return; FIELDS.forEach(f=>{ if(o[f]!=null) $(f).value=o[f]; }); st.mode=o.mode||'edit'; st.type=o.type||''; document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===st.mode)); }catch(e){} }
+
+// events
+$('modes').onclick=e=>{const b=e.target.closest('button'); if(!b) return; st.mode=b.dataset.mode; st.copied=false; document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b)); refresh();};
+$('types').onclick=e=>{const b=e.target.closest('.type'); if(!b) return; st.type = (st.type===b.dataset.k && st.mode==='ask') ? '' : b.dataset.k; st.userPicked=true; st.copied=false; refresh();};
+['company','job','career','question','limit','info','source','ask'].forEach(id=>$(id).addEventListener('input',()=>{st.copied=false;refresh();}));
+$('career').addEventListener('change',refresh);
+$('cntBox').addEventListener('input',counter);
+$('insMemo').onclick=()=>{ if(!$('source').value.includes('[경험 메모]')) $('source').value = (MEMO+'\n\n'+$('source').value).trim(); refresh(); $('source').focus(); };
+$('copyMain').onclick=()=>{ copy(build(),'복사했습니다. AI 새 대화에 붙여넣으세요.'); st.copied=true; refresh(); };
+$('copyC').onclick=()=>{ copy(P.C,'C 검수 프롬프트를 복사했습니다. 같은 대화창에 붙여넣으세요.'); st.copiedC=true; st.copied=true; refresh(); };
+$('copySay').onclick=()=>copy(SAY,'답변 문구를 복사했습니다.');
+$('modBtns').onclick=e=>{const b=e.target.closest('button'); if(!b) return; copy(P[b.dataset.mod], b.textContent+' 프롬프트를 복사했습니다.');};
+document.querySelectorAll('#stepper li').forEach(li=>li.onclick=()=>$(li.dataset.go).scrollIntoView({behavior:'smooth',block:'start'}));
+$('openHelp').onclick=()=>$('help').classList.add('show');
+$('closeHelp').onclick=()=>$('help').classList.remove('show');
+$('help').onclick=e=>{ if(e.target.id==='help') $('help').classList.remove('show'); };
+$('closeManual').onclick=()=>$('manual').classList.remove('show');
+$('contactTxt').textContent=CONTACT;
+
+/* ── 구글 로그인 + 이용 코드 ── */
+function sget(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function sset(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+function sdel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+let TOKEN=null;
+async function api(body){
+  const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ctl.signal,redirect:'follow'});
+    return await res.json();
+  } finally { clearTimeout(tm); }
+}
+const MSG={invalid:'코드를 찾을 수 없습니다. 다시 확인해 주세요.',taken:'이미 다른 구글 계정에 연결된 코드입니다. 본인 코드가 맞다면 문의해 주세요.',blocked:'이용이 정지되었습니다. 문의해 주세요.',rate:'여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주세요.',busy:'접속이 많습니다. 잠시 후 다시 시도해 주세요.',auth:'구글 로그인 확인에 실패했습니다. 다시 로그인해 주세요.',error:'일시적인 오류입니다. 잠시 후 다시 시도해 주세요.'};
+function saveAuth(a){ sset(AUTH_KEY,JSON.stringify(a)); }
+function startApp(a){
+  P=a.prompts||{};
+  const v='프롬프트 '+(a.version||''); $('verBadge').textContent=v; $('verFoot').textContent=v;
+  $('whoFoot').textContent='('+(a.email||'')+')'; $('logout').classList.remove('hidden');
+  $('loading').classList.add('hidden'); $('gate').classList.add('hidden'); $('app').classList.remove('hidden');
+  if(!$('app')._started){ $('app')._started=true; load(); refresh();
+    if(!sget('maza_helper_seen')){ $('help').classList.add('show'); sset('maza_helper_seen','1'); } }
+  else refresh();
+}
+function showGate(step,msg){
+  $('loading').classList.add('hidden'); $('app').classList.add('hidden'); $('gate').classList.remove('hidden');
+  $('stepLogin').classList.toggle('hidden',step!=='login'); $('stepCode').classList.toggle('hidden',step!=='code');
+  $('codeErr').textContent=msg||'';
+}
+function okResult(r){ const a={email:r.email,prompts:r.prompts,version:r.version,recheckDays:r.recheckDays||7,verifiedAt:Date.now()}; saveAuth(a); startApp(a); }
+let silent=false; // 화면 뒤 재확인 중인지
+async function onCredential(resp){
+  TOKEN=resp.credential;
+  if(!silent) showGate('login','확인 중…');
+  try{
+    const r=await api({action:'login',idToken:TOKEN});
+    if(r.status==='ok') return okResult(r);
+    if(r.status==='need_code'){ $('who').textContent=r.email||''; sdel(AUTH_KEY); return showGate('code',''); }
+    sdel(AUTH_KEY); showGate('login',MSG[r.status]||MSG.error);
+  }catch(e){
+    const a=cached(); if(a) return startApp(a); // 서버 장애: 저장된 프롬프트로 계속 사용
+    showGate('login','서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+  }finally{ silent=false; }
+}
+async function submitCode(){
+  const code=$('codeIn').value.trim(); if(!code){ $('codeErr').textContent='코드를 입력해 주세요.'; return; }
+  const b=$('codeBtn'); b.disabled=true; b.innerHTML='<span class="spin"></span> 확인 중';
+  try{
+    const r=await api({action:'redeem',idToken:TOKEN,code});
+    if(r.status==='ok') okResult(r);
+    else if(r.status==='auth'){ showGate('login',MSG.auth); }
+    else $('codeErr').textContent=MSG[r.status]||MSG.error;
+  }catch(e){ $('codeErr').textContent='서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
+  finally{ b.disabled=false; b.textContent='연결하기'; }
+}
+$('codeBtn').onclick=submitCode;
+$('codeIn').addEventListener('keydown',e=>{ if(e.key==='Enter') submitCode(); });
+function gisReady(cb,onFail,tries){ tries=tries||0; if(window.google&&google.accounts&&google.accounts.id) return cb(); if(tries>100) return onFail&&onFail(); setTimeout(()=>gisReady(cb,onFail,tries+1),100); }
+const gisFail=()=>showGate('login','구글 로그인을 불러오지 못했습니다. 새로고침하거나 다른 브라우저로 열어 주세요.');
+function initGis(){
+  google.accounts.id.initialize({client_id:CLIENT_ID,callback:onCredential,auto_select:true,cancel_on_tap_outside:false,use_fedcm_for_prompt:true});
+  google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'ko',width:260});
+}
+$('otherAcct').onclick=()=>{ try{google.accounts.id.disableAutoSelect();}catch(e){} TOKEN=null; showGate('login',''); };
+$('logout').onclick=()=>{ sdel(AUTH_KEY); try{google.accounts.id.disableAutoSelect();}catch(e){} location.reload(); };
+function cached(){ try{ const a=JSON.parse(sget(AUTH_KEY)||'null'); return (a&&a.prompts&&a.prompts.A)?a:null; }catch(e){ return null; } }
+const MAX_OFFLINE_DAYS=60; // 이 기간 동안 한 번도 재확인이 안 되면 로그인 요청
+(function boot(){
+  const a=cached();
+  if(a && Date.now()-(a.verifiedAt||0) > MAX_OFFLINE_DAYS*86400000){
+    showGate('login','오랜만에 오셨네요. 구글 로그인을 한 번 더 해 주세요.');
+    gisReady(()=>{ initGis(); try{ google.accounts.id.prompt(); }catch(e){} }, ()=>startApp(a));
+  } else if(a){
+    startApp(a); // 저장된 프롬프트로 바로 시작
+    if(Date.now()-(a.verifiedAt||0) > (a.recheckDays||7)*86400000){
+      // 재확인: 화면 뒤에서 자동 로그인을 시도. 안 되면 다음에 다시.
+      gisReady(()=>{ initGis(); silent=true; try{ google.accounts.id.prompt(n=>{ if(n&&(n.isNotDisplayed&&n.isNotDisplayed()||n.isSkippedMoment&&n.isSkippedMoment())) silent=false; }); }catch(e){ silent=false; } }, ()=>{});
+    }
+  } else {
+    showGate('login','');
+    gisReady(()=>{ initGis(); try{ google.accounts.id.prompt(); }catch(e){} }, gisFail);
+  }
+})();
+</script>
+</body>
+</html>
